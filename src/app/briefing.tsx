@@ -2,7 +2,7 @@ import { A11yToggle } from "../components/shell/a11y-toggle";
 import type { PointerEvent } from "react";
 import { TowerIllustration } from "../illustrations/tower-meridian";
 
-export function Briefing({ calm, onCalm, onBegin }: { calm: boolean; onCalm: () => void; onBegin: () => void }) {
+export function Briefing({ calm, onCalm, onBegin, onExplore }: { calm: boolean; onCalm: () => void; onBegin: () => void; onExplore: () => void }) {
   const followLight = (event: PointerEvent<HTMLElement>) => {
     if (calm || event.pointerType !== "mouse") return;
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -33,7 +33,7 @@ export function Briefing({ calm, onCalm, onBegin }: { calm: boolean; onCalm: () 
           <p className="briefing__simulation">This is a training simulation. No real emergency is occurring.</p>
         </div>
         <div className="briefing__actions">
-          <button className={`begin-button${calm ? " begin-button--calm" : ""}`} type="button" onClick={onBegin} onPointerMove={magnet} onPointerLeave={releaseMagnet}>Begin shift <span aria-hidden="true">↗</span></button>
+          <div className="briefing__buttons"><button className={`begin-button${calm ? " begin-button--calm" : ""}`} type="button" onClick={onBegin} onPointerMove={magnet} onPointerLeave={releaseMagnet}>Begin shift <span aria-hidden="true">↗</span></button><button className="viewer-launch" type="button" onClick={onExplore}>Explore the building</button></div>
           <A11yToggle label="Calm Mode" checked={calm} onChange={onCalm} description="Removes flashing and stops all motion" />
         </div>
         <p className="briefing__meta">TOWER MERIDIAN <span>·</span> THURSDAY, 16:47 <span>·</span> FLOOR 14</p>

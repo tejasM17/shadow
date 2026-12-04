@@ -17,6 +17,8 @@ export function CameraRig({ calm, rail = "desk" }: { calm: boolean; rail?: Camer
   const goalPosition = useMemo(() => new Vector3(...goal.position), [goal]);
   const goalTarget = useMemo(() => new Vector3(...goal.target), [goal]);
   const target = useRef(goalTarget.clone());
+  const restingPosition = useMemo(() => new Vector3(), []);
+  const restingTarget = useMemo(() => new Vector3(), []);
   useEffect(() => {
     if (calm) {
       camera.position.set(...goal.position);
@@ -25,11 +27,17 @@ export function CameraRig({ calm, rail = "desk" }: { calm: boolean; rail?: Camer
       invalidate();
     }
   }, [calm, camera, goal, goalTarget, invalidate]);
-  useFrame((_, delta) => {
+  useFrame(({ clock }, delta) => {
     if (calm) return;
     const alpha = 1 - Math.exp(-delta / 1.6);
-    camera.position.lerp(goalPosition, alpha);
-    target.current.lerp(goalTarget, alpha);
+    const time = clock.elapsedTime;
+    restingPosition.copy(goalPosition);
+    restingPosition.x += Math.sin(time * 0.42) * 0.34;
+    restingPosition.y += Math.sin(time * 0.28) * 0.08;
+    restingTarget.copy(goalTarget);
+    restingTarget.x += Math.sin(time * 0.34 + 1.1) * 0.07;
+    camera.position.lerp(restingPosition, alpha);
+    target.current.lerp(restingTarget, alpha);
     camera.lookAt(target.current);
   });
   return null;

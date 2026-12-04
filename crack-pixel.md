@@ -10,7 +10,7 @@ GM University · Pixel Craft · 4 Dec 2026 · ~6 hours · 50 teams · frontend o
 6. The rulebook's focus areas are pixel art, theme-based design, colour/composition and originality/presentation, so it is judged by designers as well as coders.
 7. Criteria: Creativity 20 · Functionality 20 · Visual 15 · Theme 15 · Technical 15 · Presentation 15. Creativity plus functionality is **40%**.
 8. With 50 teams, most will build "fire alarm + quiz + score". **Never show a score or right/wrong.** The PS forbids it, and that is how you stand out.
-9. Submit in the format the organisers specify. Have a **live URL + zip of `dist/` + source** ready.
+9. Submit in the format the organisers specify. Have a **live URL + zip of `dist` + source** ready.
 10. Presentation is 15%. Prepare a 90-second demo script (section 6).
 
 ## 2. What we build, and why

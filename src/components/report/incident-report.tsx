@@ -45,7 +45,7 @@ function RouteIllustration({ outcome, choices }: { outcome: string; choices: str
   </svg>;
 }
 
-export function IncidentReport() {
+export function IncidentReport({ onInspect }: { onInspect: () => void }) {
   const choices = useSimStore((state) => state.choices);
   const outcome = useSimStore((state) => state.outcome);
   const report = buildReport({ choices, outcome });
@@ -84,6 +84,6 @@ export function IncidentReport() {
       </li>)}</ol> : <p className="incident-report__empty">No decisions were recorded. The silence ended at 15 seconds.</p>}
     </section>
     <section className="incident-report__lessons"><p className="incident-report__kicker">02 / FIELD GUIDANCE</p><h2>What real responders want you to know.</h2><ul>{report.lessons.map((lesson) => <li key={lesson}>{lesson}</li>)}</ul></section>
-    <footer className="incident-report__footer"><p>TRAINING SIMULATION · TOWER MERIDIAN · CASE TS-0447</p><div><button type="button" className="report-button report-button--quiet" onClick={() => window.print()}>Print / Save PDF</button><button type="button" className="report-button" onClick={reset}>Replay <kbd>R</kbd></button></div></footer>
+    <footer className="incident-report__footer"><p>TRAINING SIMULATION · TOWER MERIDIAN · CASE TS-0447</p><div><button type="button" className="report-button report-button--quiet" onClick={onInspect}>Inspect the building</button><button type="button" className="report-button report-button--quiet" onClick={() => window.print()}>Print / Save PDF</button><button type="button" className="report-button" onClick={reset}>Replay <kbd>R</kbd></button></div></footer>
   </main>;
 }

@@ -14,15 +14,15 @@ npx shadcn@latest add button dialog switch tooltip progress separator badge
 ```
 
 ## Implementation
-1. Configure Tailwind v4 via `@tailwindcss/vite`, path alias `@/` → `src/`.
-2. In `src/index.css` define all tokens from ui-context.md as CSS variables and map them into Tailwind `@theme` (`--color-ink`, `--color-amber`, …). Dark-only.
+1. Configure Tailwind v4 via `@tailwindcss/vite`, path alias `@/` → `../../src`.
+2. In `../../src/index.css` define all tokens from ui-context.md as CSS variables and map them into Tailwind `@theme` (`--color-ink`, `--color-amber`, …). Dark-only.
 3. Load the three fonts; set `font-sans` = Inter Tight, `font-serif` = Instrument Serif, `font-mono` = JetBrains Mono; `tabular-nums` utility on mono.
 4. Add global Calm Mode CSS: `html[data-calm="true"] *{animation:none!important;transition:none!important}`.
 5. Create folder layout exactly as architecture-context.md (empty index files OK).
-6. Create `src/lib/utils.ts` with `cn()`.
+6. Create `../../src/lib/utils.ts` with `cn()`.
 7. Create `/styleguide` dev-only view (rendered when `?styleguide`) showing tokens, type scale, buttons, glass panel.
 
 ## Check When Done
 - `npm run dev` shows the styleguide with correct fonts and colors offline.
 - No light-theme defaults visible.
-- `npm run build` passes; `dist/` opens via `npx serve dist` with no network calls.
+- `npm run build` passes; `../../dist` opens via `npx serve dist` with no network calls.

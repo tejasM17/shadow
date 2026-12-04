@@ -17,7 +17,7 @@ We're finishing: sound design, micro-interactions, QA against the PS, and static
    - [ ] Training label on every screen
    - [ ] 1280×720 & 1440×900 no scroll; Chrome + Edge + Firefox
    - [ ] Lighthouse a11y ≥ 95, no console errors, offline after load
-5. Deploy static: `npm run build && npx vercel --prod` (or Netlify drop `dist/`). Also keep `dist.zip` for submission.
+5. Deploy static: `npm run build && npx vercel --prod` (or Netlify drop `../../dist`). Also keep `dist.zip` for submission.
 
 ## Check When Done
 - All QA boxes ticked.

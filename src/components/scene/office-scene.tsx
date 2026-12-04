@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { AdaptiveDpr, Instances, Instance, PerformanceMonitor } from "@react-three/drei";
+import { AdaptiveDpr, Edges, Grid, Instances, Instance, PerformanceMonitor } from "@react-three/drei";
 import { EffectComposer, Noise, Vignette } from "@react-three/postprocessing";
 import { Mesh } from "three";
 import { CameraRail, CameraRig } from "./camera-rig";
@@ -35,12 +35,13 @@ function Office({ calm, danger, rail }: { calm: boolean; danger: number; rail: C
     <SceneLights danger={danger} />
     <CameraRig calm={calm} rail={rail} />
     {/* Floor, ceiling soffit and walls */}
-    <mesh position={[0, -0.12, -1.2]} receiveShadow={false}><boxGeometry args={[12, 0.24, 11]} /><meshStandardMaterial color="#292722" roughness={0.92} /></mesh>
+    <mesh position={[0, -0.12, -1.2]} receiveShadow={false}><boxGeometry args={[12, 0.24, 11]} /><meshStandardMaterial color="#292722" roughness={0.92} /><Edges color="#8ba99f" opacity={0.42} transparent lineWidth={1} /></mesh>
+    <Grid position={[0, 0.008, -1.2]} args={[12, 11]} cellSize={1} cellThickness={0.12} cellColor="#82938d" sectionSize={3} sectionThickness={0.32} sectionColor="#bd9465" fadeDistance={14} fadeStrength={1.5} infiniteGrid={false} />
     <mesh position={[0, 5.4, -1.2]}><boxGeometry args={[12, 0.2, 11]} /><meshStandardMaterial color="#242321" /></mesh>
-    <mesh position={[0, 2.7, -6.65]}><boxGeometry args={[12, 5.4, 0.18]} /><meshStandardMaterial color="#302d29" roughness={0.8} /></mesh>
+    <mesh position={[0, 2.7, -6.65]}><boxGeometry args={[12, 5.4, 0.18]} /><meshStandardMaterial color="#302d29" roughness={0.8} /><Edges color="#8ba99f" opacity={0.3} transparent lineWidth={1} /></mesh>
     {/* Curtain wall and distant low-poly skyline */}
-    <mesh position={[0, 2.9, 4.25]}><boxGeometry args={[11.5, 5.2, 0.12]} /><meshStandardMaterial color="#806a55" metalness={0.25} roughness={0.4} /></mesh>
-    <mesh position={[0, 2.9, 4.15]}><boxGeometry args={[11.1, 4.8, 0.06]} /><meshStandardMaterial color="#4a5155" transparent opacity={0.22} metalness={0.25} roughness={0.35} /></mesh>
+    <mesh position={[0, 2.9, 4.25]}><boxGeometry args={[11.5, 5.2, 0.12]} /><meshStandardMaterial color="#806a55" transparent opacity={0.12} depthWrite={false} metalness={0.25} roughness={0.4} /></mesh>
+    <mesh position={[0, 2.9, 4.15]}><boxGeometry args={[11.1, 4.8, 0.06]} /><meshStandardMaterial color="#4a5155" transparent opacity={0.18} depthWrite={false} metalness={0.25} roughness={0.35} /></mesh>
     {CITY.map((height, index) => <mesh key={index} position={[-6.1 + index * 0.84, -0.03 + height / 2, 5.8]}>
       <boxGeometry args={[0.72, height, 0.28]} /><meshBasicMaterial color={index % 3 === 0 ? "#7b6452" : "#303941"} />
     </mesh>)}

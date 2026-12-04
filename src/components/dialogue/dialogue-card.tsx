@@ -1,19 +1,27 @@
 import { useEffect, useState } from "react";
 import { beatFor } from "../../sim/scenario";
 import { useSimStore } from "../../store/sim-store";
-import { useA11yStore } from "../../store/a11y-store";
 import { PortraitRaghavan } from "../../illustrations/portrait-raghavan";
 import { PortraitPriya } from "../../illustrations/portrait-priya";
 import { PortraitArjun } from "../../illustrations/portrait-arjun";
+import { cancelVoice, speak, type VoiceProfile } from "../../lib/voice";
+import { useA11yStore } from "../../store/a11y-store";
 
 export function DialogueCard() {
   const phase = useSimStore((s) => s.phase);
   const index = useSimStore((s) => s.beatIndex);
   const calm = useA11yStore((s) => s.calmMode);
+  const sound = useA11yStore((s) => s.soundOn);
   const beat = phase.startsWith("ACT") ? beatFor(phase as "ACT1" | "ACT2" | "ACT3" | "ACT4", index) : undefined;
   const [shown, setShown] = useState("");
   const [complete, setComplete] = useState(false);
   useEffect(() => { setShown(""); setComplete(false); }, [beat?.id]);
+  useEffect(() => {
+    if (!beat?.speaker) return;
+    const profile: VoiceProfile = beat.speaker === "Authority" ? "raghavan" : beat.speaker === "Colleague" ? "priya" : "arjun";
+    void speak(beat.line, profile, sound);
+    return () => cancelVoice();
+  }, [beat?.id, beat?.line, beat?.speaker, sound]);
   useEffect(() => {
     if (!beat) return;
     if (calm) { setShown(beat.line); setComplete(true); return; }
@@ -29,7 +37,7 @@ export function DialogueCard() {
     return () => cancelAnimationFrame(frame);
   }, [beat, calm]);
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Enter" && beat && !complete) { setShown(beat.line); setComplete(true); } };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Enter" && beat && !complete) { cancelVoice(); setShown(beat.line); setComplete(true); } };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [beat, complete]);

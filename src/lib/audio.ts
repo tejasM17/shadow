@@ -1,3 +1,4 @@
+import { Howler } from "howler";
 import type { Phase } from "../sim/machine";
 import type { ChoiceRecord } from "../store/sim-store";
 
@@ -14,11 +15,12 @@ let alarmGain: GainNode | null = null;
 const persistentSources: OscillatorNode[] = [];
 
 function audioContext() {
+  if (typeof window === "undefined") throw new Error("Audio is only available in a browser");
   if (context) return context;
   const AudioContextConstructor = window.AudioContext;
   context = new AudioContextConstructor();
   master = context.createGain();
-  master.gain.value = soundEnabled ? 0.22 : 0;
+  master.gain.value = soundEnabled ? 0.35 : 0;
   master.connect(context.destination);
   return context;
 }
@@ -43,9 +45,9 @@ function tone(frequency: number, duration: number, wave: OscillatorType, volume:
 function startHum() {
   if (!context || !master || ambience) return;
   ambience = context.createGain();
-  ambience.gain.value = 0.12;
+  ambience.gain.value = 0.18;
   ambience.connect(master);
-  for (const [frequency, volume] of [[54, 0.16], [108, 0.06], [217, 0.025]]) {
+  for (const [frequency, volume] of [[54, 0.22], [108, 0.12], [217, 0.06]]) {
     const oscillator = context.createOscillator();
     const filter = context.createBiquadFilter();
     const gain = context.createGain();
@@ -76,18 +78,44 @@ function startAlarm() {
 }
 
 export async function unlockAudio() {
+  if (typeof window === "undefined") return;
   const audio = audioContext();
-  if (audio.state === "suspended") await audio.resume();
+  // Start both browser audio systems synchronously inside the Begin gesture.
+  const resume = audio.state === "suspended" ? audio.resume() : Promise.resolve();
+  const buffer = audio.createBuffer(1, 1, audio.sampleRate);
+  const source = audio.createBufferSource();
+  source.buffer = buffer;
+  source.connect(master!);
+  source.start();
+  const synthesis = window.speechSynthesis;
+  try {
+    const primer = new SpeechSynthesisUtterance("");
+    synthesis?.speak(primer);
+    synthesis?.cancel();
+  } catch { /* Speech synthesis may be unavailable. */ }
+  Howler.autoUnlock = true;
+  await resume;
   startHum();
 }
 
 export function setSoundEnabled(enabled: boolean) {
   soundEnabled = enabled;
   if (!context || !master) return;
-  master.gain.setTargetAtTime(enabled ? 0.22 : 0, context.currentTime, 0.025);
+  master.gain.setTargetAtTime(enabled ? 0.35 : 0, context.currentTime, 0.005);
+  if (!enabled && typeof window !== "undefined") window.speechSynthesis?.cancel();
 }
 
-export function syncScenarioAudio(phase: Phase, simTime: number, beatId: string, choices: ChoiceRecord[]) {
+export function setVoiceDucking(ducked: boolean) {
+  if (ambience && context) ambience.gain.setTargetAtTime(ducked ? 0.054 : 0.18, context.currentTime, 0.08);
+}
+
+export function playAuthorityChime() {
+  if (!context || context.state !== "running" || !soundEnabled) return;
+  tone(880, 0.18, "sine", 0.055);
+  tone(660, 0.22, "sine", 0.05, 660, 0.11);
+}
+
+export function syncScenarioAudio(phase: Phase, simTime: number, beatId: string, choices: ChoiceRecord[], calmMode = false) {
   if (!context || context.state !== "running") return;
   if (phase === "SILENCE" && simTime >= 9_000 && !chirpPlayed) {
     chirpPlayed = true;
@@ -96,7 +124,7 @@ export function syncScenarioAudio(phase: Phase, simTime: number, beatId: string,
   }
   if (choices.length > lastChoiceCount) {
     tone(720, 0.055, "sine", 0.045);
-    if (choices.some((choice) => choice.choiceId === "pull-alarm") && !alarmPlayed) {
+    if (!calmMode && choices.some((choice) => choice.choiceId === "pull-alarm") && !alarmPlayed) {
       alarmPlayed = true;
       // World alarm remains steady and does not vary by choice correctness.
       startAlarm();
@@ -105,8 +133,7 @@ export function syncScenarioAudio(phase: Phase, simTime: number, beatId: string,
   if (phase !== lastPhase || beatId !== lastBeat) {
     const beatChanged = beatId !== "" && beatId !== lastBeat;
     if (beatChanged && phase === "ACT2" && beatId === "authority") {
-      tone(880, 0.18, "sine", 0.055);
-      tone(660, 0.22, "sine", 0.05, 660, 0.11);
+      playAuthorityChime();
     }
   }
   if (phase === "REPORT") {
@@ -133,3 +160,4 @@ export function resetAudio() {
   ambience = null;
   alarmGain = null;
 }
+
