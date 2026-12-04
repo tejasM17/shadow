@@ -1,6 +1,6 @@
 # Progress Tracker
 ## Phase
-- Next: feature 07
+- Next: feature 08
 
 ## Done
 | # | Feature | Key locations |
@@ -19,6 +19,7 @@
 - Feature 04 implementation is wired; interactive timing, visibility pause/resume, and generated audio remain to be verified in a browser. The incident report screen is a temporary outcome line pending feature 07.
 - Feature 05 production build and danger time-only unit check pass. Interactive hotkeys, screen reader announcements, calm-mode rendering, and laptop layout still need browser verification.
 - Feature 06 production build passes. Browser MCP confirmed the sim launches, the first beat renders, and a choice advances into the Authority beat; screenshot review confirmed the dialogue card, choices, HUD, and persistent training banner are visible. Full keyboard-only act flow and the remaining beats need further interactive verification. Consequence records remain in the store and are not rendered in the sim UI.
+- Feature 07 implemented: `src/components/report/incident-report.tsx` renders the paper report, reconstruction timeline, route cross section, stats, responder guidance, Replay, and Print / Save PDF. `src/sim/ledger.ts` computes all five outcomes and report stats; `src/sim/ledger.test.mjs` covers every outcome. Production build and both Node tests pass. Browser MCP confirmed the 15 second wait report renders and Replay returns to a clean briefing. The report was inspected at 1725×808; interactive choice-path and print rendering remain to be checked.
 
 ## Open questions
 - (none)

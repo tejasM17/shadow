@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#211c18"/><stop offset="1" stop-color="#0b0d10"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#f2a65a" stop-opacity=".22"/><stop offset="1" stop-color="#f2a65a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <ellipse cx="965" cy="312" rx="360" ry="330" fill="url(#glow)"/>
+  <path d="M822 494V193l142-116 143 116v301H822Z" fill="#1a1714" stroke="#8a7560" stroke-width="3"/>
+  <path d="M879 494V231h197v263M969 231v263M879 358h197" fill="none" stroke="#c49c6b" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M920 494V385h116v109" fill="#0b0d10" stroke="#f4efe6" stroke-opacity=".7" stroke-width="3"/>
+  <path d="M973 101c28 36-15 49 5 77 12-17 28-23 31-47 39 45 49 86 21 119-24 29-81 30-109 0-28-31-7-82 52-149Z" fill="#e4572e"/>
+  <path d="M978 149c13 23-10 35 3 51 16-10 20-20 20-34 23 22 22 45 7 61-13 14-34 14-47 1-17-17-7-46 17-79Z" fill="#f2a65a"/>
+  <text x="82" y="102" fill="#3ddc97" font-family="monospace" font-size="18" letter-spacing="3">TRAINING SIMULATION</text>
+  <text x="76" y="286" fill="#f4efe6" font-family="Georgia,serif" font-size="81">Nobody is coming</text>
+  <text x="76" y="378" fill="#f4efe6" font-family="Georgia,serif" font-size="81">to tell you what to do.</text>
+  <path d="M82 431h520" stroke="#f2a65a" stroke-opacity=".6"/>
+  <text x="82" y="481" fill="#a4a19b" font-family="Arial,sans-serif" font-size="24">A quiet training simulation about the cost of waiting.</text>
+  <text x="82" y="572" fill="#a4a19b" font-family="monospace" font-size="16" letter-spacing="4">SHADOW · TOWER MERIDIAN · FLOOR 14</text>
+</svg>

@@ -7,6 +7,9 @@ import { TopBar } from "../components/shell/top-bar";
 import { useA11yStore } from "../store/a11y-store";
 import { useSimStore } from "../store/sim-store";
 import { start, pause } from "../sim/clock";
+import { IncidentReport } from "../components/report/incident-report";
+import { resetAudio, setSoundEnabled, syncScenarioAudio, unlockAudio } from "../lib/audio";
+import { beatFor } from "../sim/scenario";
 
 export default function App() {
   const calm = useA11yStore((state) => state.calmMode);
@@ -16,6 +19,9 @@ export default function App() {
   const phase = useSimStore((state) => state.phase);
   const simTimeMs = useSimStore((state) => state.simTime);
   const begin = useSimStore((state) => state.begin);
+  const beatIndex = useSimStore((state) => state.beatIndex);
+  const choices = useSimStore((state) => state.choices);
+  const beat = phase.startsWith("ACT") ? beatFor(phase as "ACT1" | "ACT2" | "ACT3" | "ACT4", beatIndex) : undefined;
   useEffect(() => {
     if (phase === "SILENCE" || phase.startsWith("ACT")) start();
     else pause();
@@ -35,6 +41,12 @@ export default function App() {
   useLayoutEffect(() => {
     document.documentElement.dataset.calm = String(calm);
   }, [calm]);
+
+  useEffect(() => { setSoundEnabled(sound); }, [sound]);
+  useEffect(() => {
+    syncScenarioAudio(phase, simTimeMs, beat?.id ?? "", choices);
+    if (phase === "BRIEFING") resetAudio();
+  }, [phase, simTimeMs, beat?.id, choices]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -56,14 +68,15 @@ export default function App() {
   return (
     <MotionConfig reducedMotion={calm ? "always" : "user"}>
       <div className="app-shell">
+        <a className="skip-link" href="#main">Skip to main content</a>
         <TrainingBanner />
         <TopBar calm={calm} sound={sound} simTimeMs={simTimeMs} onCalm={toggleCalm} onSound={toggleSound} />
         <AnimatePresence mode="wait">
           {phase === "BRIEFING" ? (
             <motion.div key="briefing" className="phase-screen" {...transition}>
-              <Briefing calm={calm} onCalm={toggleCalm} onBegin={begin} />
+              <Briefing calm={calm} onCalm={toggleCalm} onBegin={() => { void unlockAudio().then(begin); }} />
             </motion.div>
-          ) : phase === "REPORT" ? <motion.main key="report" className="phase-screen" {...transition}><section className="briefing__copy"><p className="eyebrow">INCIDENT REPORT</p><h1>{useSimStore.getState().outcome === "WAITED_FOR_LEADER" ? "You waited for someone else to lead." : "The evacuation window closed."}</h1></section></motion.main> :
+          ) : phase === "REPORT" ? <motion.div key="report" className="phase-screen" {...transition}><IncidentReport /></motion.div> :
             <motion.div key="sim" className="phase-screen" {...transition}><SilenceScreen calm={calm} /></motion.div>}
         </AnimatePresence>
       </div>
