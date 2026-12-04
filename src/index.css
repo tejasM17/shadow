@@ -223,6 +223,8 @@ html[data-calm="true"] * {
 .silence-screen__window { position: absolute; top: 12%; right: 11%; display: grid; width: min(35vw, 460px); height: 54%; grid-template-columns: 1fr 1fr; gap: 9px; padding: 10px; border: 1px solid rgb(244 239 230 / 12%); background: rgb(255 255 255 / 2%); opacity: 0.48; }
 .silence-screen__window span { background: linear-gradient(145deg, rgb(242 166 90 / 10%), rgb(244 239 230 / 2%)); }
 .silence-screen__caption { position: absolute; right: 12%; bottom: 9%; }
+.silence-screen__look { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); border: 0; background: transparent; color: var(--paper); opacity: .3; padding: 12px 18px; font: 12px/1 var(--font-mono); cursor: pointer; }
+.silence-screen__look:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
 
 @media (max-width: 900px) {
   .briefing { grid-template-columns: minmax(0, 1fr) minmax(240px, 0.65fr); gap: 20px; padding-inline: 5vw; }
