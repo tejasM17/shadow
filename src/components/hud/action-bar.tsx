@@ -1,22 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { useSimStore } from "../../store/sim-store";
-
-const choices = [
-  { id: "pull-alarm", icon: "◉", label: "Pull the alarm" },
-  { id: "message-team", icon: "▤", label: "Message the team" },
-  { id: "keep-working", icon: "▣", label: "Keep working" },
-  { id: "check-corridor", icon: "↗", label: "Check the corridor" },
-];
+import { beatFor } from "../../sim/scenario";
 
 export function ActionBar() {
   const recordChoice = useSimStore((state) => state.recordChoice);
   const simTime = useSimStore((state) => state.simTime);
+  const phase = useSimStore((state) => state.phase);
+  const beatIndex = useSimStore((state) => state.beatIndex);
+  const beat = phase.startsWith("ACT") ? beatFor(phase as "ACT1" | "ACT2" | "ACT3" | "ACT4", beatIndex) : undefined;
+  const choices = beat?.choices ?? [];
   const [acknowledged, setAcknowledged] = useState<string | null>(null);
   const ackUntil = useRef(0);
   const choose = (index: number) => {
     const now = useSimStore.getState().simTime;
     if (now < ackUntil.current) return;
     const choice = choices[index];
+    if (!choice) return;
     recordChoice(choice.id);
     setAcknowledged(choice.id);
     ackUntil.current = now + 700;
