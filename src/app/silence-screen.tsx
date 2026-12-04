@@ -1,14 +1,24 @@
 import { OfficeScene } from "../components/scene/office-scene";
 import { useSimStore } from "../store/sim-store";
+import { DangerMeter } from "../components/hud/danger-meter";
+import { Countdown } from "../components/hud/countdown";
+import { ActionBar } from "../components/hud/action-bar";
 
 export function SilenceScreen({ calm = false }: { calm?: boolean }) {
   const recordChoice = useSimStore((state) => state.recordChoice);
+  const phase = useSimStore((state) => state.phase);
+  const simTime = useSimStore((state) => state.simTime);
   return (
     <main className="silence-screen" id="main" aria-label="The evening shift">
       <OfficeScene calm={calm} />
       <p className="silence-screen__caption">TOWER MERIDIAN <span>·</span> FLOOR 14</p>
       {/* INTENTIONAL: silence is the test (PS §1). */}
-      <button className="silence-screen__look" type="button" onClick={() => recordChoice("acted-on-your-own")} aria-label="Look around">⋯ look around</button>
+      {phase === "SILENCE" && <button className="silence-screen__look" type="button" onClick={() => recordChoice("acted-on-your-own")} aria-label="Look around">⋯ look around</button>}
+      {phase.startsWith("ACT") && <div className="sim-hud" aria-label="Simulation controls">
+        <DangerMeter simTimeMs={simTime} />
+        <Countdown simTimeMs={simTime} />
+        <ActionBar />
+      </div>}
     </main>
   );
 }

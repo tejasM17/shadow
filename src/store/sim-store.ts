@@ -21,9 +21,13 @@ export const useSimStore = create<SimState>((set, get) => ({
     return { simTime };
   }),
   recordChoice: (choiceId, at = get().simTime) => set((state) => {
-    if (state.phase !== "SILENCE" || state.firstInputAt !== null || at >= 15_000) return {};
-    const latencyMs = Math.max(0, at - (state.silenceStartedAt ?? 0));
-    return { firstInputAt: at, phase: nextPhase(state.phase, "INPUT"), choices: [...state.choices, { choiceId, act: "ACT1", at, latencyMs }], simTime: Math.max(0, at - 15_000) };
+    if (state.phase === "SILENCE") {
+      if (state.firstInputAt !== null || at >= 15_000) return {};
+      const latencyMs = Math.max(0, at - (state.silenceStartedAt ?? 0));
+      return { firstInputAt: at, phase: nextPhase(state.phase, "INPUT"), choices: [...state.choices, { choiceId, act: "ACT1", at, latencyMs }], simTime: 0 };
+    }
+    if (!state.phase.startsWith("ACT")) return {};
+    return { choices: [...state.choices, { choiceId, act: state.phase, at, latencyMs: 0 }] };
   }),
   advance: () => set((state) => ({ phase: nextPhase(state.phase, "ADVANCE") })),
   pauseForVisibility: () => set((state) => ({ visibilityPauses: state.visibilityPauses + 1 })),
