@@ -43,7 +43,7 @@ export default function App() {
         <TopBar calm={calm} sound={sound} simTimeMs={simTimeMs} onCalm={toggleCalm} onSound={toggleSound} />
         <AnimatePresence mode="wait">
           {begun ? (
-            <motion.div key="silence" className="phase-screen" {...transition}><SilenceScreen /></motion.div>
+            <motion.div key="silence" className="phase-screen" {...transition}><SilenceScreen calm={calm} /></motion.div>
           ) : (
             <motion.div key="briefing" className="phase-screen" {...transition}>
               <Briefing calm={calm} onCalm={toggleCalm} onBegin={() => setBegun(true)} />

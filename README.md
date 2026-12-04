@@ -11,6 +11,20 @@ npm run dev
 
 Vite prints the local URL after the server starts.
 
+## Use case diagram
+
+```mermaid
+flowchart LR
+  employee([Employee])
+  system([SHADOW training simulation])
+  briefing[Review briefing and accessibility settings]
+  shift[Begin shift and experience the office scene]
+  act[Make evacuation decisions]
+  report[Review incident report and replay]
+  employee --> briefing --> shift --> act --> report
+  report --> employee
+```
+
 ## Build the static app
 
 ```bash
